@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collaborative Browser</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🌐 Collaborative Browser</h1>
+    </header>
+
+    <!-- Connection Status -->
+    <div id="status" class="status disconnected">
+      <span class="status-indicator"></span>
+      <span class="status-text">Disconnected</span>
+    </div>
+
+    <!-- Room Info (when connected) -->
+    <div id="roomInfo" class="room-info hidden">
+      <div class="room-id-section">
+        <label>Room ID:</label>
+        <div class="room-id-display">
+          <input type="text" id="roomIdDisplay" readonly>
+          <button id="copyRoomId" class="btn-secondary">Copy</button>
+        </div>
+      </div>
+      <div class="user-info">
+        <span>You: <strong id="userNameDisplay"></strong></span>
+        <span id="hostBadge" class="host-badge hidden">👑 Host</span>
+      </div>
+    </div>
+
+    <!-- Create/Join Room Section -->
+    <div id="roomControls" class="room-controls">
+      <button id="createRoom" class="btn-primary">Create Room</button>
+      
+      <div class="divider">
+        <span>or</span>
+      </div>
+
+      <div class="join-section">
+        <input type="text" id="roomIdInput" placeholder="Enter Room ID">
+        <button id="joinRoom" class="btn-primary">Join Room</button>
+      </div>
+    </div>
+
+    <!-- Participants List -->
+    <div id="participantsSection" class="participants-section hidden">
+      <h3>Participants</h3>
+      <ul id="participantsList"></ul>
+    </div>
+
+    <!-- Sync Settings -->
+    <div id="syncSettings" class="sync-settings hidden">
+      <h3>Sync Settings</h3>
+      
+      <label class="toggle-label">
+        <input type="checkbox" id="followNavigation" checked>
+        <span>Follow host navigation</span>
+      </label>
+
+      <label class="toggle-label">
+        <input type="checkbox" id="syncScroll" checked>
+        <span>Sync scroll position</span>
+      </label>
+
+      <label class="toggle-label">
+        <input type="checkbox" id="shareEdits" checked>
+        <span>Share my edits</span>
+      </label>
+    </div>
+
+    <!-- Leave Room Button -->
+    <div id="leaveSection" class="leave-section hidden">
+      <button id="leaveRoom" class="btn-danger">Leave Room</button>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <span>Connecting...</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
+
